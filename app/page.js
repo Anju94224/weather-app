@@ -91,6 +91,10 @@ export default function Home() {
     fetchWeather(city);
   };
 
+  const handleBlur = () => {
+    setTimeout(() => setSuggestions([]), 300);
+  };
+
   const getWeatherIcon = (condition) => {
     const c = condition.toLowerCase();
     if (c.includes('clear')) return '☀️';
@@ -169,6 +173,7 @@ export default function Home() {
               placeholder="Enter city name..."
               className="flex-1 bg-white/30 text-white placeholder-white/70 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-white/50 text-lg"
               autoComplete="off"
+              onBlur={handleBlur}
             />
             <button
               onClick={getWeather}
